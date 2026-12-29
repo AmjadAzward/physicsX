@@ -1,0 +1,50 @@
+{
+  "gravity": [
+    "a_i=G\\sum_{j\\ne i}\\frac{m_j(r_j-r_i)}{(\\lVert r_j-r_i\\rVert^2+\\epsilon^2)^{3/2}}",
+    "Each mass m attracts the others. G sets the strength and ε softens close passes. Distances r, masses and seconds use a normalized system. Acceleration is in distance units per second squared.",
+    "Velocity Verlet splits the velocity kick around a drift. Semi-implicit Euler kicks before drifting. RK4 samples four slopes. Direct summation scales quadratically. Enabling collisions merges overlapping disks, conserving linear momentum but dissipating kinetic energy.",
+    "Start Binary stars. Compare Verlet against Euler and watch relative total energy drift. Increase substeps, keeping G fixed. Expect less integration error. A parameter change also changes physical energy. These are illustrative systems, without calibrated astronomical scales."
+  ],
+  "particles": [
+    "J=\\frac{-(1+e)\\,v_{rel}\\cdot n}{1/m_1+1/m_2}",
+    "For approaching disks, the impulse J along the contact normal n depends on relative speed, masses and restitution e. Speed uses length units per second. Wind is a force, drag opposes velocity, and gravity is downward acceleration.",
+    "A uniform grid finds nearby centers. The integrator updates velocity first, then position. Positional correction separates overlaps. Discrete contacts can miss fast disks. The magnetic-style preset applies a radial force without modeling electromagnetism.",
+    "Set drag and gravity to zero in Collision chamber. Lower restitution from 1 to 0.6 and compare kinetic energy loss. Increase substeps if particles tunnel."
+  ],
+  "fractals": [
+    "z_{n+1}=z_n^2+c,\\quad |z_n|>2",
+    "The complex plane has a real and an imaginary axis. Each Mandelbrot pixel supplies c and starts at zero. Julia pixels start at z and share a fixed c. All coordinates are dimensionless.",
+    "A worker tests escape and colors by iteration count. Burning Ship uses absolute components. Newton iterates toward cube roots of unity. Sierpiński removes central triangles. Iteration limits approximate membership. Float64 loses fine coordinate differences at deep zoom.",
+    "Zoom near a boundary and double the iteration cap. More pixels can be classified as escaping. Drag to pan, scroll to zoom, and wait for 100% before saving a PNG."
+  ],
+  "fluid": [
+    "\\partial_t u+(u\\cdot\\nabla)u=-\\nabla p/\\rho+\\nu\\nabla^2u+f",
+    "Velocity u carries two dye concentrations through a unit square. Pressure p helps enforce small divergence. Density ρ scales the dye load, and viscosity ν controls smoothing in squared lengths per second.",
+    "Backtraced bilinear advection, iterative implicit diffusion and a pressure projection approximate incompressible flow. Solid faces block normal flow. Pressure is a relative projection estimate. Gravity acts on dye loading. The dam releases a dyed region with initial velocity in a full tank. There is no free surface or engineering validation.",
+    "Drag across the tank to stir. Raise viscosity and compare the persistence of vortices. Switch Display to Velocity to see the flow, or Pressure for the projection field. Resolution and iteration count affect diffusion."
+  ],
+  "cloth": [
+    "C_{ij}=\\lVert x_i-x_j\\rVert-L_{ij}=0",
+    "Cloth vertices at positions x are connected by rest lengths L in scene units. Structural, diagonal shear and second-neighbor bending links resist stretching. Gravity acts in length units per second squared.",
+    "Predict positions, repeatedly project link lengths, resolve floor and optional sphere contacts, then estimate damped velocities. Pins have zero mobility. Stiffness is a dimensionless solver weight that depends on iterations. There is no self-contact or calibrated textile law.",
+    "Try Cloth over a sphere. Compare wireframe and solid views and reduce iterations to see more extension. In 2D drag a vertex. In 3D use orbit controls to inspect folds."
+  ],
+  "waves": [
+    "u=A\\sin(kx-\\omega t),\\quad k=2\\pi f/c,\\quad \\lambda=c/f",
+    "A is peak displacement in scene lengths, f cycles per second, c propagation speed and λ wavelength. Sources add linearly. The plot probes x = 0.5, y = 0. Intensity shows squared displacement.",
+    "The solver evaluates analytic fields at fixed times on an open domain. A standing wave combines opposite propagation directions for reflection at a fixed node at x = −4. Two slits act as secondary circular sources. This approximation omits full boundary scattering.",
+    "Double frequency while holding speed fixed. Wavelength halves. Compare equal-phase sources to opposite-phase sources and look for cancellation along the center line."
+  ],
+  "chaos": [
+    "\\dot x=\\sigma(y-x),\\quad\\dot y=x(\\rho-z)-y,\\quad\\dot z=xy-\\beta z",
+    "Lorenz parameters σ, ρ and β govern coupling, forcing and damping in dimensionless time. Rössler uses a = b = 0.2 and c = 5.7. Pendulum angles are radians. For pendulums, length and gravity set the time scale.",
+    "RK4 integrates the differential equations. The logistic map instead updates x to r x(1−x) ten times per second starting at initial/4. Phase space plots the first two state coordinates. Section samples positive crossings of x = 0 for attractors, without event interpolation.",
+    "In Compare choose Lorenz on both sides. Change one initial x by 0.0001 and restart both. Nearby deterministic paths may eventually diverge. A single trajectory does not establish chaos."
+  ],
+  "sandbox": [
+    "F_s=-k(\\ell-\\ell_0)\\hat r,\\quad a=F/m",
+    "A stretched spring of length ℓ pulls toward its rest length ℓ₀. The stiffness k has units of mass per second squared. Uniform forces accelerate lighter bodies more strongly. Anchors stay fixed.",
+    "The particle integrator combines spring forces and contact impulses in a planar box. Axis-aligned boxes translate without torque or rotation. Positions and velocities are in scene units and scene units per second. Stiff springs need small steps.",
+    "Start Empty. Add an anchor and a sphere. Select the sphere and attach a spring to the next object, wrapping to the first. Drag it aside, release and watch the oscillation. Double the mass and compare the period."
+  ]
+}
