@@ -82,11 +82,16 @@ test("remote gravity executes live server batches", async ({ page }) => {
     "Set PX_TEST_API to run connected workflow",
   );
   await page.goto("/settings");
+  await expect(page.getByPlaceholder("http://localhost:8000")).toHaveValue("");
   await page
     .getByPlaceholder("http://localhost:8000")
     .fill(process.env.PX_TEST_API!);
   await page.getByText("Save settings").click();
   await expect(page.getByRole("status")).toContainText("Connected");
+  await page.reload();
+  await expect(page.getByPlaceholder("http://localhost:8000")).toHaveValue(
+    process.env.PX_TEST_API!,
+  );
   await page.goto("/lab/gravity");
   for (const engine of [
     "NumPy",
