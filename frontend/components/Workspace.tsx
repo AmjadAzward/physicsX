@@ -28,7 +28,7 @@ import {
   download,
   schema,
 } from "../lib/files";
-import { usePlayer } from "../lib/playback";
+import { play, usePlayer } from "../lib/playback";
 import { save, uid, localView, server } from "../lib/client";
 import { Transport } from "./Transport";
 import Surface from "./Surface";
@@ -63,7 +63,7 @@ export default function Workspace({
     [msg, notice] = useState(""),
     [problem, fail] = useState(""),
     [record, store] = useState(saved);
-  const run = useMemo(() => new Runtime(c, v), [version, reset]);
+  const run = useMemo(() => new Runtime(c, v, compact), [version, reset]);
   const fractal = lab === "fractals";
   function view(value: View) {
     value.x = Math.min(1e4, Math.max(-1e4, value.x));
@@ -106,6 +106,7 @@ export default function Workspace({
       run.server ||
       ["Python", "NumPy", "Mojo"].includes(c.engine)
     ) {
+      if (compact) play("stop");
       refresh((n) => n + 1);
       if (next.preset !== c.preset) {
         pick(0);

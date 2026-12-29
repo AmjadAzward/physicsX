@@ -12,6 +12,9 @@ export type Telemetry = {
   network: number;
   metrics: Params;
 };
+// In comparison mode a slow worker holds back both clocks until a batch completes.
+const peers = new Set<Runtime>();
+let target = 0;
 export class Runtime {
   w: World;
   paths: Paths = [];
@@ -27,6 +30,7 @@ export class Runtime {
   constructor(
     public c: Config,
     public v: View,
+    public paired = false,
   ) {
     this.w = create(c);
     this.history = [measure(this.w, c)];
@@ -54,6 +58,10 @@ export class Runtime {
         error(msg);
       }
     };
+    if (this.paired) {
+      if (!peers.size) target = 0;
+      peers.add(this);
+    }
     if (this.server) this.remote = new Remote(this.c, this.w, fail);
     const arrived = (n: number) => {
       updates += n;
@@ -65,12 +73,27 @@ export class Runtime {
       last = now;
       if (player.playing) accum = Math.min(accum + elapsed * player.speed, 0.3);
       else accum = 0;
-      const single = step !== player.step,
-        n = single ? 1 : Math.min(16, Math.floor(accum / dt));
+      const single = step !== player.step;
+      let n = single ? 1 : Math.min(16, Math.floor(accum / dt));
+      if (this.paired && !single) {
+        const tick = Math.round(this.w.t / dt);
+        if (
+          peers.size === 2 &&
+          n &&
+          [...peers].every(
+            (r) => Math.round(r.w.t / dt) >= target && !r.remote?.pending,
+          )
+        ) {
+          target += n;
+        }
+        n = Math.max(0, Math.min(16, target - tick));
+      }
       const begin = performance.now();
       try {
         if (n && !this.remote?.pending) {
           step = player.step;
+          if (single && this.paired)
+            target = Math.max(target, Math.round(this.w.t / dt) + 1);
           accum = Math.max(0, accum - n * dt);
           if (this.remote) this.remote.send(n, () => arrived(n));
           else {
@@ -138,6 +161,7 @@ export class Runtime {
     frame = requestAnimationFrame(loop);
     return () => {
       dead = true;
+      peers.delete(this);
       cancelAnimationFrame(frame);
       this.remote?.close();
       this.remote = undefined;

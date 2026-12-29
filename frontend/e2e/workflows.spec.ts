@@ -66,13 +66,11 @@ test("mobile drawers, import errors and worker benchmark", async ({ page }) => {
     390,
   );
   await page.goto("/experiments");
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "bad.json",
-      mimeType: "application/json",
-      buffer: Buffer.from("{}"),
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "bad.json",
+    mimeType: "application/json",
+    buffer: Buffer.from("{}"),
+  });
   await expect(page.getByRole("status")).toContainText("Invalid");
   await page.goto("/benchmarks");
   await page.getByText("Run benchmark").click();
@@ -100,4 +98,21 @@ test("remote gravity executes live server batches", async ({ page }) => {
     await expect(page.locator(".metrics output").first()).not.toHaveText("0 s");
     await expect(page.locator(".toast")).toHaveCount(0);
   }
+});
+
+test("comparison transport advances both timelines together", async ({
+  page,
+}) => {
+  await page.goto("/compare");
+  await page.getByLabel("Experiment 2", { exact: true }).selectOption("chaos");
+  await page.getByRole("button", { name: "Step", exact: true }).click();
+  const times = page.locator(".metrics > div:first-child output");
+  await expect(times).toHaveText(["0.00833 s", "0.00833 s"]);
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.waitForTimeout(550);
+  await page.getByRole("button", { name: "Pause", exact: true }).click();
+  await page.waitForTimeout(280);
+  const [a, b] = await times.allTextContents();
+  expect(parseFloat(a)).toBeGreaterThan(0.1);
+  expect(a).toBe(b);
 });
