@@ -31,6 +31,7 @@ function Numeric({
   step: number;
   change: (n: number) => void;
 }) {
+  const [draft, write] = useState<string | null>(null);
   return (
     <label className="numeric">
       <span>{name}</span>
@@ -40,8 +41,10 @@ function Numeric({
         min={min}
         max={max}
         step={step}
-        value={value}
+        value={draft ?? value}
+        onBlur={() => write(null)}
         onChange={(e) => {
+          write(e.target.value);
           const n = e.target.valueAsNumber;
           if (n >= min && n <= max && (step !== 1 || Number.isInteger(n)))
             change(n);
@@ -89,7 +92,7 @@ export default function Inspector({
         k,
       ),
     );
-  const b = c.initial ?? run.w.b,
+  const b = run.w.b,
     a = b[index];
   function edit(change: (b: Body[], links: number[][]) => void) {
     const arr = structuredClone(run.w.b),

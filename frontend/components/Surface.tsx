@@ -19,13 +19,16 @@ export default function Surface({
   change,
   view: v,
   fail,
+  onEdit,
 }: {
   run: Runtime;
   select: (i: number) => void;
   change: (v: View) => void;
   view: View;
   fail: (s: string) => void;
+  onEdit: () => void;
 }) {
+  const moved = useRef(false);
   const cv = useRef<HTMLCanvasElement>(null),
     area = useRef<HTMLDivElement>(null),
     [t, update] = useState<Telemetry>({
@@ -74,6 +77,7 @@ export default function Surface({
             aria-label={c.lab + " simulation"}
             onWheel={(e) => zoom(e.deltaY > 0 ? 0.9 : 1.1)}
             onPointerDown={(e) => {
+              moved.current = false;
               e.currentTarget.setPointerCapture(e.pointerId);
               const { x, y, k } = position(e);
               let i = -1,
@@ -97,6 +101,7 @@ export default function Surface({
             }}
             onPointerMove={(e) => {
               if (!e.buttons) return;
+              moved.current = true;
               const { x, y, k } = position(e);
               if (c.lab === "fluid")
                 stir(
@@ -116,7 +121,15 @@ export default function Surface({
                   y: v.y + e.movementY / k,
                 });
             }}
-            onLostPointerCapture={() => (w.drag = undefined)}
+            onLostPointerCapture={() => {
+              if (
+                moved.current &&
+                w.drag !== undefined &&
+                ["sandbox", "gravity"].includes(c.lab)
+              )
+                onEdit();
+              w.drag = undefined;
+            }}
           />
         )}
         <div className="float row">

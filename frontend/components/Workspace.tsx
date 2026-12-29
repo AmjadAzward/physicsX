@@ -1,4 +1,5 @@
 "use client";
+import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState, useEffect, useMemo } from "react";
 import {
@@ -231,6 +232,9 @@ export default function Workspace({
           </aside>
         )}
         <Surface
+          onEdit={() =>
+            apply({ ...c, initial: structuredClone(run.w.b) }, true)
+          }
           key={version + "-" + reset}
           run={run}
           select={select}
@@ -267,7 +271,10 @@ export default function Workspace({
         </button>
       )}
       {dialog && (
-        <div
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.12 }}
           className="backdrop"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) modal("");
@@ -349,7 +356,7 @@ export default function Workspace({
               </form>
             )}
           </div>
-        </div>
+        </motion.div>
       )}
     </div>
   );
