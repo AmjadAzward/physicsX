@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "abe5f458-5d19-4f72-a3b8-181445113d8c",
+  "name": "Binary stars · Euler",
+  "description": "Same starting positions and velocities, with semi-implicit Euler.",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "grid": true,
+    "vectors": "Off",
+    "quality": "Auto",
+    "trails": 240,
+    "three": false,
+    "ortho": false,
+    "effects": true,
+    "shadows": false,
+    "antialias": true
+  },
+  "config": {
+    "lab": "gravity",
+    "preset": "Binary stars",
+    "p": {
+      "gravity": 1,
+      "softening": 0.04,
+      "count": 40,
+      "collisions": 0
+    },
+    "method": "Euler",
+    "engine": "Auto",
+    "seed": 42,
+    "substeps": 1
+  },
+  "created": "2026-12-29T14:01:04.425Z",
+  "modified": "2026-12-29T14:01:04.495Z"
+}
