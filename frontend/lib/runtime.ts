@@ -74,17 +74,20 @@ export class Runtime {
           accum = Math.max(0, accum - n * dt);
           if (this.remote) this.remote.send(n, () => arrived(n));
           else {
+            let done = 0;
             for (let i = 0; i < n; i++) {
-              if (i === n - 1)
+              if (canvas && this.c.lab !== "cloth")
                 this.w.b.forEach((a, j) => {
                   this.previous[j * 2] = a.x;
                   this.previous[j * 2 + 1] = a.y;
                 });
               advance(this.w, this.c);
-              if (this.c.lab === "chaos" || i === n - 1)
-                sample(this.w, this.paths, this.v);
+              done++;
+              if (this.c.lab === "chaos") sample(this.w, this.paths, this.v);
+              if (performance.now() - begin > 10) break;
             }
-            updates += n;
+            updates += done;
+            if (this.c.lab !== "chaos") sample(this.w, this.paths, this.v);
             compute = performance.now() - begin;
           }
         }

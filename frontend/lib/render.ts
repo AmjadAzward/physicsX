@@ -6,7 +6,7 @@ const rng = random(84);
 const stars = Array.from({ length: 850 }, () => [rng(), rng(), rng() ** 4]);
 export type Paths = number[][][];
 export const scale = (width: number, height: number, v: View) =>
-  Math.min(width / 8.7, height / 6.6) * v.zoom;
+  Math.min(width / 8.7, height / 6.6) * Math.min(50, v.zoom);
 const colors = [
   "#ffbe56",
   "#6ddcff",
@@ -18,10 +18,21 @@ const colors = [
   "#bde9fe",
 ];
 export function sample(w: World, paths: Paths, v: View) {
+  if (w.fields.vz) return;
+  const limit = Math.min(
+    v.trails,
+    Math.floor((v.quality === "Low" ? 8000 : 64000) / Math.max(1, w.b.length)),
+  );
+  if (paths.length > w.b.length) paths.length = 0;
   w.b.forEach((a, i) => {
     const path = (paths[i] ??= []);
-    path.push([a.x, a.y, w.t]);
-    if (path.length > v.trails) path.splice(0, path.length - v.trails);
+    if (path.length > limit) path.splice(0, path.length - limit);
+    if (!limit) return;
+    const point = path.length === limit ? path.shift()! : [0, 0, 0];
+    point[0] = a.x;
+    point[1] = a.y;
+    point[2] = w.t;
+    path.push(point);
   });
 }
 export function draw(

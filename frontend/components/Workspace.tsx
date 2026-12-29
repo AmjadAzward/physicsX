@@ -66,6 +66,8 @@ export default function Workspace({
   const run = useMemo(() => new Runtime(c, v), [version, reset]);
   const fractal = lab === "fractals";
   function view(value: View) {
+    value.x = Math.min(1e4, Math.max(-1e4, value.x));
+    value.y = Math.min(1e4, Math.max(-1e4, value.y));
     run.v = value;
     setView(value);
   }
@@ -134,9 +136,12 @@ export default function Workspace({
     };
   }
   const exportFile = (type: string) => {
-    const paths = run.paths.flatMap((arr, id) =>
-      arr.map(([x, y, time]) => ({ id, time, x, y })),
-    );
+    const paths =
+      type !== "Trajectory"
+        ? []
+        : run.paths.flatMap((arr, id) =>
+            arr.map(([x, y, time]) => ({ id, time, x, y })),
+          );
     if (type === "Trajectory" && !paths.length) {
       notice("No trajectories recorded yet");
       return;

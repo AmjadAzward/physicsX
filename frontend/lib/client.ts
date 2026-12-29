@@ -89,6 +89,7 @@ export class Remote {
   id = "";
   ms = 0;
   time = 0;
+  private sent = 0;
   private reply?: () => void;
   constructor(
     c: Config,
@@ -120,6 +121,7 @@ export class Remote {
           if (!this.closed) fail("Server disconnected. Reset to reconnect.");
         };
         ws.onmessage = (e) => {
+          if (this.closed) return;
           const state = JSON.parse(e.data);
           if (state.type === "error") {
             fail(state.message);
@@ -130,7 +132,7 @@ export class Remote {
             body(x, y, u, v, m, r),
           );
           this.ms = state.computeMs;
-          this.time = performance.now() - this.time;
+          this.time = performance.now() - this.sent;
           this.pending = false;
           this.reply?.();
           this.reply = undefined;
@@ -144,7 +146,7 @@ export class Remote {
     if (!this.socket || this.pending || this.closed) return;
     this.pending = true;
     this.reply = done;
-    this.time = performance.now();
+    this.sent = performance.now();
     this.socket.send(JSON.stringify({ type: "step", steps }));
   }
   close() {
