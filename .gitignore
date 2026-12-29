@@ -17,3 +17,7 @@ test-results/
 playwright-report/
 mojo-engine/build/
 .vercel/
+
+# Local project brief and generated Next.js agent notes
+/info.md
+/frontend/AGENTS.md
