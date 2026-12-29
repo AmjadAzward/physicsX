@@ -147,6 +147,7 @@ Tap the sliders button to open the inspector. These screenshots use a 390 × 844
 | Drag / scroll | Pan or zoom the 2D canvas. Drag a body or vertex in supported labs |
 | Right-click | Open the 2D canvas menu |
 | Camera | Download the current canvas as PNG |
+| Record simulation | Select the video icon beside Camera, then the red square to download a silent canvas clip. Animated labs support up to 60 seconds, with an earlier stop near 35 MB. The browser selects WebM or MP4. |
 | Save / Export | Save a setup, download its JSON, or export available measurements and trajectories as CSV |
 | Export → Copy setup link | Share initial conditions and view settings. Links open in the browser engine at time zero. For large setups use Config JSON. |
 

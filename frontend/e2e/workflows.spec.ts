@@ -141,3 +141,29 @@ test("share a browser setup without sharing a saved record", async ({
   await recipient.goto("/lab/fluid#setup=%");
   await expect(recipient.getByText(/Invalid shared setup/)).toBeVisible();
 });
+
+test("download a playable canvas recording", async ({ page }) => {
+  await page.goto("/lab/gravity");
+  await page.getByTitle("Record simulation").click();
+  await page.waitForTimeout(1300);
+  const event = page.waitForEvent("download");
+  await page.getByTitle("Stop and download recording").click();
+  const clip = await event;
+  expect(clip.suggestedFilename()).toBe("gravity.webm");
+  const file = await clip.path();
+  const input = await page.evaluateHandle(() =>
+    document.createElement("input"),
+  );
+  await input.evaluate((el) => (el.type = "file"));
+  await input.setInputFiles(file);
+  const width = await input.evaluate(
+    (el) =>
+      new Promise<number>((resolve, reject) => {
+        const video = document.createElement("video");
+        video.onloadeddata = () => resolve(video.videoWidth);
+        video.onerror = () => reject(Error("Invalid recording"));
+        video.src = URL.createObjectURL(el.files![0]);
+      }),
+  );
+  expect(width).toBeGreaterThan(0);
+});

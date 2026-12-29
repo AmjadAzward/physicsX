@@ -1,4 +1,5 @@
 "use client";
+import Recorder from "./Recorder";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Maximize, Camera, Focus, ZoomIn, ZoomOut } from "lucide-react";
@@ -200,6 +201,14 @@ export default function Surface({
           >
             <Camera />
           </button>
+          {!fractal && (
+            <Recorder
+              key={String(three) + "-" + camera}
+              area={area}
+              lab={c.lab}
+              fail={fail}
+            />
+          )}
           <button
             title="Fullscreen"
             onClick={() =>
