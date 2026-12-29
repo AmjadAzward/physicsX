@@ -1,4 +1,4 @@
-import os, time, secrets, hashlib
+import os, time, secrets, hashlib, threading
 from collections import deque, OrderedDict
 from fastapi import HTTPException
 from starlette.requests import HTTPConnection
@@ -8,9 +8,15 @@ origins = os.getenv(
 ).split(",")
 key = os.getenv("PHYSICSX_KEY", "")
 buckets = OrderedDict()
+lock = threading.Lock()
 
 
 def throttle(ip, limit=240):
+    with lock:
+        _throttle(ip, limit)
+
+
+def _throttle(ip, limit):
     now = time.monotonic()
     q = buckets.setdefault(ip, deque())
     buckets.move_to_end(ip)
@@ -25,7 +31,8 @@ def throttle(ip, limit=240):
 
 def access(conn: HTTPConnection):
     ip = conn.client.host if conn.client else ""
-    throttle(ip)
+    if conn.scope["type"] == "websocket":
+        throttle(ip)
     if conn.headers.get("origin") and conn.headers["origin"] not in origins:
         raise HTTPException(403, "Origin rejected")
     if not key and ip not in ("testclient", "127.0.0.1", "::1"):
@@ -34,6 +41,8 @@ def access(conn: HTTPConnection):
     owner = conn.headers.get("x-client", "")
     if conn.scope["type"] == "websocket":
         protocols = conn.scope.get("subprotocols", [])
+        if not protocols or protocols[0] != "physicsx":
+            raise HTTPException(400, "Unsupported protocol")
         owner = protocols[1] if len(protocols) > 1 else ""
         value = protocols[2] if len(protocols) > 2 else ""
     if key and not secrets.compare_digest(key.encode(), value.encode()):

@@ -11,6 +11,7 @@ from fastapi import (
     WebSocketDisconnect,
     Request,
 )
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.concurrency import run_in_threadpool
@@ -43,6 +44,11 @@ app = FastAPI(title="PhysicsX", version="1.0", lifespan=lifespan)
 
 @app.middleware("http")
 async def cap(request: Request, call_next):
+    if request.method != "OPTIONS" and not request.url.path.endswith("/health"):
+        try:
+            throttle(request.client.host if request.client else "")
+        except HTTPException:
+            return JSONResponse({"detail": "Slow down"}, 429)
     if request.method in ("PATCH", "POST", "PUT"):
         size = request.headers.get("content-length", "")
         if not size.isdigit() or len(size) > 8 or int(size) > 262144:
@@ -56,6 +62,19 @@ app.add_middleware(
     allow_headers=["X-Client", "Authorization", "Content-Type"],
     allow_methods=["GET", "POST", "PATCH", "DELETE"],
 )
+
+
+@app.exception_handler(RequestValidationError)
+async def bad_payload(request, exc):
+    # Never echo a rejected input such as NaN into the JSON response.
+    return JSONResponse(
+        {
+            "detail": [
+                {"loc": e["loc"], "msg": e["msg"][:240]} for e in exc.errors()[:8]
+            ]
+        },
+        422,
+    )
 
 
 @app.exception_handler(ValueError)

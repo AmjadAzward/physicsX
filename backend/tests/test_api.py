@@ -113,3 +113,26 @@ def test_benchmark(client):
     run = client.post("/benchmarks", json={}).json()
     assert len(run["rows"]) >= 2
     assert client.get("/benchmarks/" + run["id"]).json() == run
+
+
+def test_nonfinite_values_and_foreign_origins(client):
+    payload = '{"steps":NaN}'
+    bad = client.post(
+        "/benchmarks", content=payload, headers={"Content-Type": "application/json"}
+    )
+    assert bad.status_code == 422 and "NaN" not in bad.text
+    assert (
+        client.get(
+            "/experiments", headers={"origin": "https://other.invalid"}
+        ).status_code
+        == 403
+    )
+
+
+def test_bounded_request_window():
+    from fastapi import HTTPException
+
+    access.throttle("budget", 1)
+    with pytest.raises(HTTPException) as exc:
+        access.throttle("budget", 1)
+    assert exc.value.status_code == 429
