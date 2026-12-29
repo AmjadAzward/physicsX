@@ -1,22 +1,48 @@
-<p align="center">
-  <a href="https://physicsx.vercel.app"><img src="frontend/public/physicsx.svg" width="76" height="76" alt="PhysicsX orbital logo"></a>
-</p>
+<div align="center">
 
-<h1 align="center">PhysicsX</h1>
-<p align="center"><strong>Simulate reality. Explore possibilities.</strong></p>
-<p align="center">
-  <a href="https://physicsx.vercel.app"><strong>Launch PhysicsX</strong></a> ·
-  <a href="#lab-gallery">Lab gallery</a> ·
-  <a href="#compare-two-orbits">Try an experiment</a> ·
-  <a href="#run-locally">Run locally</a> ·
-  <a href="https://physicsx.vercel.app/docs">User guide</a>
-</p>
+<a href="https://physicsx.vercel.app"><img src="docs/assets/banner.svg" alt="PhysicsX | Simulate reality. Explore possibilities. A Lorenz attractor from Chaos Lab." width="100%" /></a>
 
-PhysicsX is an interactive physics laboratory with **8 labs and 46 presets**. Change a planet’s velocity, stir dye through a vortex, or pull a cloth mesh over a sphere. Watch the simulation respond, inspect the measurements, and save the setup to run it again.
+[**Lab gallery**](#lab-gallery) · [Compare two orbits](#compare-two-orbits) · [**Open PhysicsX**](https://physicsx.vercel.app) · [User guide](https://physicsx.vercel.app/docs) · [Local setup](#quick-start-local-development)
+
+[![Next.js 16 App Router](https://img.shields.io/badge/Next.js-16_App_Router-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](frontend/app)
+[![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](frontend/simulations)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-0891B2?style=for-the-badge&logo=tailwindcss&logoColor=white)](frontend/package.json)
+[![Three.js r188](https://img.shields.io/badge/Three.js-r188-334155?style=for-the-badge&logo=threedotjs&logoColor=white)](frontend/components)
+
+[![FastAPI 0.170](https://img.shields.io/badge/FastAPI-0.170-0F766E?style=for-the-badge&logo=fastapi&logoColor=white)](backend/app)
+[![Mojo 1.3.0](https://img.shields.io/badge/Mojo-1.3.0-C2410C?style=for-the-badge)](mojo-engine)
+[![80 tests passed in the verification report](https://img.shields.io/badge/Tests-80_Passing-15803D?style=for-the-badge&logo=pytest&logoColor=white)](docs/verification.md)
+[![MIT license](https://img.shields.io/badge/License-MIT-D97706?style=for-the-badge)](LICENSE)
+
+</div>
+
+---
+
+# PhysicsX
+
+How long does a vortex last when you make the fluid thicker? In **PhysicsX**, you can stir a tank of dye, change the viscosity, and watch the flow slow down. The same approach works across **8 interactive labs and 46 presets**. Change one setting, inspect the measurements, and save the experiment so you can repeat it.
+
+**All eight labs run in your browser** without an account or installation. An optional Python service adds SQLite storage, server-side gravity simulations, and benchmarks for JavaScript, Python, NumPy, and Mojo.
+
+## Explore PhysicsX
+
+| Workspace | What to try |
+| --- | --- |
+| [Lab gallery](#lab-gallery) | Choose a simulation and open its model guide. |
+| [Learn](https://physicsx.vercel.app/learn) | Follow a lab exercise and see which equations govern the motion. |
+| [Experiments](https://physicsx.vercel.app/experiments) | Reopen a saved setup or import a JSON file. |
+| [Compare](https://physicsx.vercel.app/compare) | Run two experiments on the same clock and compare their measurements. |
+| [Performance Lab](https://physicsx.vercel.app/benchmarks) | Measure runtime and check numerical agreement across engines. |
+
+### Try it without signing in
+
+1. Open [Fluid Lab](https://physicsx.vercel.app/lab/fluid) and drag across the tank to stir the dye.
+2. Switch **Display** to **Velocity**. Watch how long the vortices keep spinning after you release the pointer.
+3. Press <kbd>R</kbd> to restart, raise **Viscosity**, and repeat the same stroke. Which vortices disappear first?
 
 [![PhysicsX home screen with an interactive orbital system and lab previews](docs/screens/home.png)](https://physicsx.vercel.app)
 
-**All eight labs run in your browser.** No account or installation is required. Connect the optional Python service for SQLite storage, server-side gravity simulations, and comparisons between JavaScript, Python, NumPy, and Mojo.
+---
 
 ## Lab gallery
 
@@ -36,9 +62,11 @@ Select a lab name to open the live workspace. Each model guide explains the equa
 | [![Julia set in the fractal explorer with iteration and palette controls](docs/screens/fractals.png)](docs/screens/fractals.png) | [![A box and sphere connected by a spring with motion trails](docs/screens/sandbox.png)](docs/screens/sandbox.png) |
 | Zoom into five fractal families, inspect complex coordinates, and export a PNG. [Fractal model](docs/fractal-lab.md) | Connect bodies with springs, add anchors, and apply forces. [Sandbox model](docs/sandbox-lab.md) |
 
+---
+
 ## Compare two orbits
 
-**How much does the integration method change an orbit?** These experiments start with the same two masses, positions, velocities, and gravitational parameters. Only the integrator changes.
+Both simulations start with the same pair of stars, positions, velocities, and gravity settings. The left panel uses velocity Verlet and the right uses semi-implicit Euler. How closely does each method conserve energy?
 
 [![Synchronized binary stars using velocity Verlet on the left and semi-implicit Euler on the right, both plotting energy drift](docs/screens/compare.png)](https://physicsx.vercel.app/compare)
 
@@ -47,7 +75,37 @@ Select a lab name to open the live workspace. Each model guide explains the equa
 3. In [Compare](https://physicsx.vercel.app/compare), select Verlet on the left and Euler on the right. Choose **drift** in both measurement menus and press **Restart**.
 4. Pause after a few seconds and compare the numerical drift values. The graphs scale independently, so similar-looking curves can represent very different changes in energy.
 
-At 4.65 simulated seconds in the capture above, the fractional energy drift was **2.28 × 10⁻⁸** for Verlet and **3.14 × 10⁻⁵** for Euler. Try increasing the substeps in both panels and repeating the run.
+### Reading the result
+
+Compare advances both simulations at 120 ticks per simulated second. At **4.65 seconds** (558 ticks), the browser solver gives the following fractional energy drift. The first row matches the screenshot.
+
+| Substeps per tick | Velocity Verlet | Semi-implicit Euler |
+| --- | ---: | ---: |
+| 1 | 2.28 × 10⁻⁸ | 3.14 × 10⁻⁵ |
+| 2 | 5.58 × 10⁻⁹ | 6.69 × 10⁻⁶ |
+
+> [!TIP]
+> To reproduce the second row, double the substeps in both panels and restart. Compare the drift at the same simulated time. Keep gravity and softening fixed, since changing either also changes the physical energy of the system.
+
+<details>
+<summary><strong>How PhysicsX calculates energy drift</strong></summary>
+
+The [gravity solver](frontend/simulations/gravity.ts) adds kinetic and softened gravitational potential energy. It compares that total with the energy at the start of the run.
+
+$$
+\mathrm{drift}(t) = \frac{E(t)-E(0)}{\max(|E(0)|, 10^{-12})}
+$$
+
+The denominator has a lower bound so the calculation stays defined when the initial energy is zero. The two example files turn off collisions. In a run with merging enabled, a collision can dissipate kinetic energy.
+
+</details>
+
+## Using the workspace
+
+A saved experiment records its initial conditions, seed, parameters, engine preference, and view settings. Reopening it starts at time zero.
+
+> [!NOTE]
+> Browser and server libraries are separate. Connecting a server leaves your browser experiments on the device. Export JSON to move a setup between libraries or back it up before clearing browser data.
 
 <details>
 <summary><strong>Experiment library and learning guides</strong></summary>
@@ -55,8 +113,6 @@ At 4.65 simulated seconds in the capture above, the fractional energy drift was 
 | [Saved experiments](https://physicsx.vercel.app/experiments) | [Lab guides](https://physicsx.vercel.app/learn) |
 | --- | --- |
 | ![Browser library containing both binary-star experiments and the particle fountain](docs/screens/experiments.png) | ![Gravity guide with the force equation, numerical method, and a suggested exercise](docs/screens/learn.png) |
-
-A saved experiment records its initial conditions, seed, parameters, engine preference, and view settings. Reopening it starts at time zero. Browser and server libraries are separate. Use JSON to move configurations between them or back them up before clearing browser data.
 
 </details>
 
@@ -71,7 +127,7 @@ Tap the sliders button to open the inspector. These screenshots use a 390 × 844
 
 </details>
 
-## Controls and exports
+### Controls and exports
 
 | Control | Action |
 | --- | --- |
@@ -83,42 +139,7 @@ Tap the sliders button to open the inspector. These screenshots use a 390 × 844
 | Camera | Download the current canvas as PNG |
 | Save / Export | Save a setup, download its JSON, or export available measurements and trajectories as CSV |
 
-## Run locally
-
-Use Node.js 24 LTS and npm. For the full application, add Python 3.12, [uv](https://docs.astral.sh/uv/), and Make. The 3D views require WebGL 2. On older hardware, start with **Low** quality and fewer particles or grid cells.
-
-Clone the repository with an account that has access while it is private.
-
-```sh
-git clone https://github.com/AmjadAzward/physicsX.git
-cd physicsX
-```
-
-### Browser only
-
-```sh
-cd frontend
-npm ci
-npm run dev -- --webpack
-```
-
-Open [localhost:3000](http://localhost:3000). Leave the API address blank in Settings to keep experiments in the browser.
-
-### Full application
-
-From the repository root, run the following commands. Skip the middle command if you only need Python and NumPy.
-
-```sh
-make setup
-make mojo-test    # Optional on a supported CPU
-make dev
-```
-
-Open [PhysicsX](http://127.0.0.1:3000) or the [FastAPI reference](http://127.0.0.1:8000/docs). In **Settings**, check that the API address is `http://127.0.0.1:8000`. Gravity Lab’s engine selector shows which server engines are available.
-
-For self-hosting, follow the [Docker Compose guide](docs/deployment.md) to configure a private key, persistent storage, and the WebSocket gateway. The Vercel deployment serves the browser app. Persistent compute sessions run on a separate host.
-
-[Manual installation](docs/installation.md) · [Mojo requirements](docs/mojo-engine.md) · [Troubleshooting](docs/troubleshooting.md) · [Security](SECURITY.md)
+---
 
 ## Performance lab
 
@@ -141,20 +162,36 @@ Timing includes dispatch and array conversion. It excludes rendering, network tr
 
 ## Architecture
 
+Each workspace has its own simulation controller. It advances the model in fixed steps and sends samples to the plots. In Compare, both controllers wait for the same target step, even when one is waiting for a server response.
+
 ```mermaid
 flowchart LR
-  UI[Workspace] --> Runtime[Simulation controller]
-  Runtime --> Browser[TypeScript and Web Workers]
-  Runtime <-->|REST and WebSocket| API[FastAPI]
-  API --> DB[(SQLite)]
-  API --> CPU[Python, NumPy, Mojo]
-  Browser --> State[Simulation state]
-  CPU --> State
-  State --> View[Canvas and Three.js]
-  State --> Data[Plots and exports]
+  subgraph Client["Browser"]
+    UI[Workspace] --> Runtime[Simulation controller]
+    Runtime --> Models[TypeScript models]
+    Runtime --> Workers[Fractal and benchmark workers]
+    Models --> State[Simulation state]
+    State --> View[Canvas and Three.js]
+    State --> Data[Plots and exports]
+    Workers --> View
+    Workers --> Data
+  end
+  subgraph Server["Optional compute service"]
+    API[FastAPI] --> DB[(SQLite)]
+    API --> CPU[Python and NumPy]
+    CPU -->|C ABI| Mojo[Mojo kernels]
+  end
+  Runtime <-->|REST and WebSocket| API
+  API -->|Gravity frames| State
+  classDef browser fill:#082f49,stroke:#38bdf8,color:#f0f9ff
+  classDef compute fill:#2e1065,stroke:#a78bfa,color:#f5f3ff
+  class UI,Runtime,Models,Workers,State,View,Data browser
+  class API,DB,CPU,Mojo compute
 ```
 
 **Auto** runs in the browser when selected in the editor. Direct API requests with Auto use NumPy. Live server execution currently covers Gravity Lab. The other interactive labs run in the browser, including the tiled fractal renderer.
+
+## Tech stack
 
 | Layer | Implementation | Source |
 | --- | --- | --- |
@@ -163,9 +200,65 @@ flowchart LR
 | Compute and storage | FastAPI 0.170.1, NumPy 2.6.0, SciPy 1.18.1, SQLAlchemy 2.1.10, SQLite | [Backend](backend/app) · [Migrations](backend/migrations) |
 | Native CPU | Mojo 1.3.0, contiguous Float64 buffers, SIMD vector operations and a C ABI | [Kernels and build scripts](mojo-engine) |
 
-[Architecture notes](docs/architecture.md) · [REST API](docs/api-reference.md) · [WebSocket protocol](docs/websocket-protocol.md) · [Frontend dependencies](frontend/package.json) · [Backend dependencies](backend/requirements.txt)
+[Frontend dependencies](frontend/package.json) · [Backend dependencies](backend/requirements.txt)
 
-## Testing and scientific limits
+---
+
+<a id="run-locally"></a>
+
+## Quick start (local development)
+
+### Prerequisites
+
+- **Browser app** requires Node.js 24 LTS and npm.
+- **Full application** also requires Python 3.12, [uv](https://docs.astral.sh/uv/), and Make.
+- **3D views** require WebGL 2. On older hardware, start with **Low** quality and fewer particles or grid cells.
+
+### 1. Clone the repository
+
+While the repository is private, sign in with a GitHub account that has access.
+
+```sh
+git clone https://github.com/AmjadAzward/physicsX.git
+cd physicsX
+```
+
+### 2. Choose a setup
+
+#### Option A · Browser only
+
+```sh
+cd frontend
+npm ci
+npm run dev -- --webpack
+```
+
+Open [localhost:3000](http://localhost:3000). Leave the API address blank in Settings to keep experiments in the browser.
+
+#### Option B · Full application
+
+From the repository root, run the following commands. Skip the middle command if you only need Python and NumPy.
+
+```sh
+make setup
+make mojo-test    # Optional on a supported CPU
+make dev
+```
+
+Open [PhysicsX](http://127.0.0.1:3000) or the [FastAPI reference](http://127.0.0.1:8000/docs). In **Settings**, check that the API address is `http://127.0.0.1:8000`. Gravity Lab’s engine selector shows which server engines are available.
+
+<details>
+<summary><strong>Rebuild the README banner</strong></summary>
+
+The [banner generator](docs/assets/banner.ts) uses Chaos Lab’s RK4 solver to plot the Lorenz attractor. After installing the frontend dependencies, run this command from the repository root.
+
+```sh
+frontend/node_modules/.bin/tsx docs/assets/banner.ts
+```
+
+</details>
+
+## Quality checks and tests
 
 The [verification report](docs/verification.md) covers 15 frontend model tests, 60 backend tests with Mojo enabled, and five Chromium workflows. Tests include orbital conservation, contact impulses, wave interference, cloth constraints, fluid divergence, and numerical agreement across CPU engines.
 
@@ -178,10 +271,35 @@ The [verification report](docs/verification.md) covers 15 frontend model tests, 
 | `make mojo-build` / `make mojo-test` | Compile the native library / compile and verify the kernels |
 | `make clean` | Remove generated output while keeping experiment data |
 
+## Documentation
+
+| Guide | What it covers |
+| --- | --- |
+| [User guide](https://physicsx.vercel.app/docs) · [Lab exercises](https://physicsx.vercel.app/learn) | Workspace controls, measurements, and guided experiments |
+| [Model assumptions](docs/simulation-models.md) · [Numerical methods](docs/numerical-methods.md) | Units, integration steps, conservation checks, and error tolerances |
+| [Architecture](docs/architecture.md) · [REST API](docs/api-reference.md) · [WebSocket protocol](docs/websocket-protocol.md) | Simulation state, data storage, endpoints, and live sessions |
+| [Manual installation](docs/installation.md) · [Mojo requirements](docs/mojo-engine.md) · [Troubleshooting](docs/troubleshooting.md) | Local dependencies, supported CPUs, and common setup problems |
+| [Deployment](docs/deployment.md) · [Security](SECURITY.md) | Docker Compose, service access, and vulnerability reporting |
+| [Benchmark methodology](docs/benchmark-methodology.md) · [Verification report](docs/verification.md) | Reproducible workloads, test results, and hardware details |
+
+---
+
+## Deployment
+
+| Environment | How it works |
+| --- | --- |
+| [Vercel demo](https://physicsx.vercel.app) | Vercel builds `frontend` with `npm run build`. Leave `NEXT_PUBLIC_API_URL` unset for standalone use. Experiments stay in browser storage by default. |
+| [Local workstation](#quick-start-local-development) | `make dev` starts the frontend and FastAPI together. Clear the API address in Settings to switch back to the browser library. |
+| [Docker Compose](docs/deployment.md) | Run the compute service on a separate host with a private key, persistent SQLite storage, and a WebSocket gateway. Use one backend worker because active sessions live in memory. |
+
+## Scientific limits
+
 PhysicsX uses educational models and normalized units. The planetary systems are illustrative, the fluid grid has no free surface, cloth omits self-contact, and sandbox boxes do not rotate. Review the [model assumptions](docs/simulation-models.md) and [numerical tolerances](docs/numerical-methods.md) before interpreting results.
 
-## Contributing and license
+## Contributing
 
 Future work includes restoring full 3D camera poses, extending live server execution to more labs, and testing convergence over longer runs. See the [contribution guide](CONTRIBUTING.md), [CI runs](https://github.com/AmjadAzward/physicsX/actions), and [changelog](CHANGELOG.md).
+
+## License
 
 Created by **Amjad Azward**. Original code is licensed under [MIT](LICENSE). See [third-party notices](THIRD_PARTY.md) for dependencies.
