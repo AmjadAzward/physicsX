@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+numpy
+scipy
+pydantic
+sqlalchemy
+pytest
+httpx
+ruff
