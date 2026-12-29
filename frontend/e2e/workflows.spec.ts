@@ -1,0 +1,103 @@
+import { test, expect } from "@playwright/test";
+test("gravity from landing page through round-trip export", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByText("Launch lab").click();
+  await page.getByLabel("Preset", { exact: true }).selectOption("Binary stars");
+  await page.getByRole("button", { name: "Restart", exact: true }).click();
+  await page.getByLabel("gravity", { exact: true }).fill("1.2");
+  await expect(page.locator(".coords")).toContainText("Browser");
+  await page.waitForTimeout(450);
+  await page.getByRole("button", { name: "Pause", exact: true }).click();
+  await expect(page.locator(".metrics")).toContainText("drift");
+  await page.getByTitle("Save experiment").click();
+  await page.getByLabel("Name", { exact: true }).fill("Orbit check");
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Save experiment" })
+    .click();
+  await expect(
+    page.getByRole("status").filter({ hasText: "Saved" }),
+  ).toBeVisible();
+  await page.goto("/experiments");
+  await page.getByText("Open", { exact: true }).click();
+  await expect(page.getByLabel("gravity", { exact: true })).toHaveValue("1.2");
+  await page.getByRole("button", { name: "Step", exact: true }).click();
+  await page.getByTitle("Export", { exact: true }).click();
+  const got = page.waitForEvent("download");
+  await page.getByText("Measurements CSV").click();
+  expect((await got).suggestedFilename()).toMatch(/csv$/);
+  await page.goto("/experiments");
+  const file = page.waitForEvent("download");
+  await page.getByText("Export JSON").click();
+  await page
+    .locator("input[type=file]")
+    .setInputFiles(await (await file).path());
+  await expect(page.getByText("Orbit check")).toHaveCount(2);
+});
+test("all lab canvases initialize and render", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  for (const lab of [
+    "particles",
+    "waves",
+    "fluid",
+    "chaos",
+    "sandbox",
+    "fractals",
+    "cloth",
+  ]) {
+    await page.goto("/lab/" + lab);
+    await expect(page.locator(".viewport canvas")).toBeVisible();
+    if (lab === "fractals")
+      await expect(page.locator(".coords")).toContainText("100%");
+    else await expect(page.locator(".metrics")).toBeVisible();
+    await page.waitForTimeout(400);
+    expect(errors).toEqual([]);
+  }
+});
+test("mobile drawers, import errors and worker benchmark", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/lab/gravity");
+  await page.getByLabel("Inspector").click();
+  await expect(page.getByLabel("Preset", { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  );
+  await page.goto("/experiments");
+  await page
+    .locator("input[type=file]")
+    .setInputFiles({
+      name: "bad.json",
+      mimeType: "application/json",
+      buffer: Buffer.from("{}"),
+    });
+  await expect(page.getByRole("status")).toContainText("Invalid");
+  await page.goto("/benchmarks");
+  await page.getByText("Run benchmark").click();
+  await expect(page.locator("table")).toContainText("Browser");
+});
+test("remote gravity executes live server batches", async ({ page }) => {
+  test.skip(
+    !process.env.PX_TEST_API,
+    "Set PX_TEST_API to run connected workflow",
+  );
+  await page.goto("/settings");
+  await page
+    .getByPlaceholder("http://localhost:8000")
+    .fill(process.env.PX_TEST_API!);
+  await page.getByText("Save settings").click();
+  await expect(page.getByRole("status")).toContainText("Connected");
+  await page.goto("/lab/gravity");
+  for (const engine of [
+    "NumPy",
+    "Python",
+    ...(process.env.PX_TEST_MOJO ? ["Mojo"] : []),
+  ]) {
+    await page.getByLabel("Compute engine").selectOption(engine);
+    await expect(page.locator(".coords")).toContainText(engine);
+    await expect(page.locator(".metrics output").first()).not.toHaveText("0 s");
+    await expect(page.locator(".toast")).toHaveCount(0);
+  }
+});
