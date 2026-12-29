@@ -22,3 +22,4 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 import "./home.css";
+import "./workspace.css";
