@@ -1,0 +1,203 @@
+.home {
+  overflow: hidden;
+}
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: clamp(500px, 40vw, 660px);
+  position: relative;
+}
+.copy {
+  position: relative;
+  pointer-events: none;
+  z-index: 1;
+}
+.copy a {
+  pointer-events: auto;
+}
+.copy h1 {
+  font-size: clamp(44px, 4.75vw, 78px);
+  letter-spacing: -0.055em;
+  line-height: 1.09;
+  margin: 22px 0;
+  font-weight: 620;
+}
+.copy h1 span {
+  background: linear-gradient(110deg, #44cdff, #7891ff);
+  background-clip: text;
+  color: transparent;
+}
+.copy p {
+  max-width: 425px;
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.6;
+  color: #aab9cf;
+  margin-bottom: 32px;
+}
+.copy .btn {
+  height: 47px;
+  padding: 0 21px;
+  font-size: 15px;
+}
+.copy .outlineBtn {
+  background: #0b111ccc;
+}
+.copy .eyebrow i {
+  width: 28px;
+  height: 1px;
+  background: var(--blue);
+}
+.orbit {
+  position: absolute;
+  left: 33%;
+  width: 78%;
+  height: 100%;
+  top: 0;
+}
+.orbit canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 31%),
+    linear-gradient(0deg, transparent, #000 13%);
+  mask-composite: intersect;
+  touch-action: none;
+}
+.preview {
+  position: absolute;
+  bottom: 7%;
+  right: 14%;
+  background: #0b111cd9;
+  border: 1px solid #28354a;
+  border-radius: 9px;
+  gap: 9px;
+  padding: 6px 11px;
+  color: #bac9dd;
+  font: 11px var(--mono);
+}
+.preview span {
+  background: #ffae49;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.preview .live {
+  background: var(--mint);
+  box-shadow: 0 0 8px #2dd4bf;
+}
+.preview button {
+  background: transparent;
+  border: none;
+  padding: 4px;
+}
+.preview button:first-of-type {
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  padding-left: 13px;
+}
+.gallery {
+  border-top: 1px solid #1c2534;
+  padding-top: 34px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.labCard {
+  background: var(--work);
+  border: 1px solid #212d40;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: 0.2s;
+}
+.labCard:hover {
+  transform: translateY(-3px);
+  border-color: #46678e;
+}
+.labCard canvas {
+  width: 100%;
+  background: radial-gradient(ellipse at 50% 75%, #15253f, #070c17 80%);
+}
+.labCard div {
+  padding: 18px 20px;
+}
+.labCard h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.labCard svg {
+  color: var(--muted);
+}
+.labCard p {
+  font-size: 14px;
+  margin: 0;
+}
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .orbit {
+    left: 38%;
+  }
+  .copy p {
+    max-width: 360px;
+  }
+  .preview {
+    right: 22%;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    flex-direction: column;
+    padding-top: 44px;
+    align-items: start;
+  }
+  .copy h1 {
+    font-size: 8.8vw;
+  }
+  .copy .btn {
+    font-size: 13px;
+    padding: 0 12px;
+    height: 42px;
+  }
+  .copy p {
+    font-size: 16px;
+    margin-bottom: 22px;
+  }
+  .orbit {
+    position: relative;
+    order: 2;
+    left: -16%;
+    width: 130%;
+    height: 74vw;
+  }
+  .preview {
+    right: 15%;
+    bottom: 5%;
+  }
+  .orbit canvas {
+    mask-image: linear-gradient(transparent, #000 12%, #000 83%, transparent);
+  }
+  .gallery h2 {
+    font-size: 23px;
+  }
+  .cards {
+    gap: 12px;
+  }
+  .labCard div {
+    padding: 12px;
+  }
+  .labCard h3 {
+    font-size: 16px;
+  }
+  .labCard p {
+    font-size: 13px;
+  }
+  .labCard svg {
+    display: none;
+  }
+}
