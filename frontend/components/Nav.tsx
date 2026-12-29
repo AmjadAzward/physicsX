@@ -10,7 +10,7 @@ export default function Nav() {
     <header>
       <div className="nav shell">
         <Link className="brand" href="/" onClick={() => set(false)}>
-          <img src="/icon.svg" alt="" width="36" height="36" />
+          <img src="/physicsx.svg" alt="" width="36" height="36" />
           Physics<span>X</span>
         </Link>
         <nav className={open ? "open" : ""}>
