@@ -1,5 +1,11 @@
 # PhysicsX 0.1 verification report
 
+## Sharing and recording
+
+At [8feb9a2](https://github.com/AmjadAzward/physicsX/commit/8feb9a2), local checks passed for 15 frontend model tests, 60 backend tests and seven Chromium workflows. The new workflows open a shared binary-star setup in a second tab, handle a malformed link, and decode a downloaded Gravity Lab WebM clip. TypeScript also passed with `--noEmit`. MP4 fallback was not exercised.
+
+## Original verification pass
+
 The last application change in this verification pass is [8406b79](https://github.com/AmjadAzward/physicsX/commit/8406b79). The [browser deployment](https://physicsx.vercel.app) runs independently of the private compute service. [README](../README.md) lists the directory structure, eight models, technology versions, startup commands and screenshots. The public demo does not change GitHub repository visibility.
 
 ## Local verification
