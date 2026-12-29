@@ -10,7 +10,7 @@ export const metadata = {
       ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
       : "http://localhost:3000",
   ),
-  title: "PhysicsX — Interactive Physics Laboratory",
+  title: "PhysicsX - Interactive Physics Laboratory",
   description:
     "Simulate reality. Explore possibilities. Run interactive numerical experiments in your browser.",
   openGraph: {
