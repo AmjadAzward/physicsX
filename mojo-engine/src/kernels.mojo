@@ -73,4 +73,3 @@ def compute(src: Buf, dst: Buf, count: c_size_t, op: Int32, gravity: Float64, so
                     v += dy*f
         dst[unsafe_offset=2*i] = u
         dst[unsafe_offset=2*i+1] = v
-

@@ -1,10 +1,11 @@
 from uuid import uuid4
+
 import pytest
-from sqlalchemy import create_engine
-from fastapi.testclient import TestClient
-from app.main import app, db, sessions
 from app import access
+from app.main import app, db, sessions
 from app.schemas import CATALOG
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
 
 headers = {"x-client": "x" * 32}
 root = "/api/v1"
@@ -62,7 +63,7 @@ def test_sessions(client):
     path = url + "/" + res["id"]
     assert client.get(path, headers={"x-client": "z" * 32}).status_code == 404
     assert client.patch(path, json=cfg).status_code == 200
-    assert client.post(path + "/resume").json()["paused"] == False
+    assert not client.post(path + "/resume").json()["paused"]
     assert client.post(path + "/step").json()["time"] > 0
     assert client.post(path + "/reset").json()["time"] == 0
     with client.websocket_connect(

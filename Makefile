@@ -10,6 +10,7 @@ dev:
 	sh scripts/dev.sh
 
 test:
+	.venv/bin/ruff check backend --select E4,E7,E9,F,I
 	npm test --prefix frontend
 	cd backend && $(PYTHON) -m pytest -q
 
@@ -36,4 +37,3 @@ mojo-test: mojo-build
 clean:
 	rm -rf frontend/.next frontend/test-results frontend/playwright-report backend/.pytest_cache mojo-engine/build
 	find backend -name __pycache__ -type d -prune -exec rm -rf {} +
-

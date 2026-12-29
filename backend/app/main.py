@@ -1,26 +1,32 @@
-import asyncio, time, platform, os, threading
+import asyncio
+import os
+import platform
+import threading
+import time
 from contextlib import asynccontextmanager
-from uuid import UUID, uuid4
 from typing import Annotated
+from uuid import UUID, uuid4
+
 from fastapi import (
-    FastAPI,
     APIRouter,
     Depends,
+    FastAPI,
     HTTPException,
+    Request,
     WebSocket,
     WebSocketDisconnect,
-    Request,
 )
-from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.concurrency import run_in_threadpool
-from .schemas import CATALOG, Start, Command, Experiment, View, Config
-from .session import Session
-from .compute import engines
-from .benchmark import Workload, benchmark
-from .access import access, origins, throttle
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+
 from . import db
+from .access import access, origins, throttle
+from .benchmark import Workload, benchmark
+from .compute import engines
+from .schemas import CATALOG, Command, Config, Experiment, Start, View
+from .session import Session
 
 sessions: dict[UUID, Session] = {}
 slots = threading.BoundedSemaphore(1)

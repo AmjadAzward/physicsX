@@ -1,8 +1,10 @@
 import json
 import os
 from pathlib import Path
-from sqlalchemy import create_engine, text
+
 from fastapi import HTTPException
+from sqlalchemy import create_engine, text
+
 from .schemas import CATALOG
 
 db = create_engine(

@@ -1,5 +1,5 @@
-import pytest
 import numpy as np
+import pytest
 from app.compute import calculate, engines
 from app.native import OPS
 
@@ -36,9 +36,10 @@ def test_precision_study():
 
 
 def test_no_mojo_fallback(monkeypatch):
+    from types import SimpleNamespace
+
     from app import native
     from app.session import engine_for
-    from types import SimpleNamespace
 
     monkeypatch.setattr(native, "native", None)
     assert not engines()["Mojo"]

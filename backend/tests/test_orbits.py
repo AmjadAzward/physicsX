@@ -1,11 +1,11 @@
 """Compare fixed-step gravity against an independent adaptive integration."""
 
-import pytest
 import numpy as np
-from scipy.integrate import solve_ivp
+import pytest
 from app.compute import engines
 from app.schemas import Command, Start
 from app.session import Session
+from scipy.integrate import solve_ivp
 
 
 @pytest.mark.parametrize("engine", ["Python", "NumPy", "Mojo"])

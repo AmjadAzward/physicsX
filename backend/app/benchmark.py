@@ -1,9 +1,11 @@
 import time
 from typing import Literal
-from pydantic import Field, model_validator
+
 import numpy as np
+from pydantic import Field, model_validator
+
+from .compute import calculate, engines
 from .schemas import Safe
-from .compute import engines, calculate
 
 
 class Workload(Safe):

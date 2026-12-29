@@ -1,8 +1,10 @@
-import time
 import threading
+import time
+
 import numpy as np
-from .schemas import Start, Command
+
 from .compute import calculate, engines
+from .schemas import Command, Start
 
 
 def engine_for(c):

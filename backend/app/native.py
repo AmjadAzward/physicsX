@@ -1,8 +1,9 @@
 """C ABI bridge. The only loaded object is the repository's compiled library."""
 
 from concurrent.futures import ThreadPoolExecutor
-from ctypes import CDLL, c_int32, c_double, c_size_t
+from ctypes import CDLL, c_double, c_int32, c_size_t
 from pathlib import Path
+
 import numpy as np
 
 LIB = Path(__file__).resolve().parents[2] / "mojo-engine/build/libphysicsx.so"

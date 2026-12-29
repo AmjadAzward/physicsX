@@ -1,8 +1,9 @@
 import json
-from pathlib import Path
-from typing import Literal, Annotated
 from datetime import datetime
+from pathlib import Path
+from typing import Annotated, Literal
 from uuid import UUID
+
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 CATALOG = json.loads(
@@ -54,13 +55,13 @@ class Config(Safe):
                 raise ValueError(f"Invalid {key}")
         if self.initial is not None and self.lab not in ("gravity", "sandbox"):
             raise ValueError("Custom bodies unsupported")
-        for i, j, l in self.links or []:
+        for i, j, rest_length in self.links or []:
             if (
                 self.lab != "sandbox"
                 or i == j
                 or min(i, j) < 0
                 or max(i, j) >= len(self.initial or [])
-                or not 0 < l <= 100
+                or not 0 < rest_length <= 100
             ):
                 raise ValueError("Invalid spring")
         return self
