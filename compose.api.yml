@@ -1,0 +1,13 @@
+name: physicsx-api
+services:
+  backend:
+    extends:
+      file: docker-compose.yml
+      service: backend
+    restart: unless-stopped
+    environment:
+      PHYSICSX_ORIGINS: ${PHYSICSX_ORIGINS:-https://physicsx.vercel.app}
+    ports:
+      - "127.0.0.1:${PHYSICSX_PORT:-8141}:8000"
+volumes:
+  data:

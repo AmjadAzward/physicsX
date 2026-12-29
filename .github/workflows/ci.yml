@@ -37,6 +37,7 @@ jobs:
         run: |
           export PHYSICSX_KEY="$(openssl rand -hex 24)"
           export WITH_MOJO=1
+          docker compose -f compose.api.yml config --quiet
           docker compose config --quiet
           docker compose up --build --wait
           curl --retry 8 --retry-all-errors --fail http://localhost:8080/lab/gravity -o /dev/null
