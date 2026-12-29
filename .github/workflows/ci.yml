@@ -1,0 +1,43 @@
+name: PhysicsX
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "*.md", "benchmarks/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  laboratory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: astral-sh/setup-uv@v7
+      - run: make setup
+      - run: make test
+      - run: make mojo-test
+      - run: make build
+      - run: cd frontend && npx playwright install --with-deps chromium
+      - run: make e2e
+  compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Exercise Docker deployment
+        run: |
+          export PHYSICSX_KEY="$(openssl rand -hex 24)"
+          docker compose config --quiet
+          docker compose up --build --wait
+          curl --retry 8 --retry-all-errors --fail http://localhost:8080/lab/gravity -o /dev/null
+          curl --fail http://localhost:8080/compute/api/v1/health
+          docker compose down -v
