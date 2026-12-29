@@ -23,3 +23,25 @@ def test_parallel_tiles():
     np.testing.assert_equal(
         calculate("Mojo", "fractal", a), calculate("NumPy", "fractal", a)
     )
+
+
+def test_precision_study():
+    from app.benchmark import Workload, benchmark
+
+    result = benchmark(Workload(precision="Float64 + Float32"))
+    row = result["rows"][-1]
+    assert row["speedup"] is None
+    assert row["bytes"] == result["bytes"] // 2
+    assert 0 < row["error"] < 0.01
+
+
+def test_no_mojo_fallback(monkeypatch):
+    from app import native
+    from app.session import engine_for
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(native, "native", None)
+    assert not engines()["Mojo"]
+    assert engine_for(SimpleNamespace(lab="gravity", engine="Auto")) == "NumPy"
+    with pytest.raises(ValueError):
+        engine_for(SimpleNamespace(lab="gravity", engine="Mojo"))

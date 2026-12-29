@@ -53,10 +53,10 @@ def vectorized(op, a, g, s, limit):
     if op == "integrate":
         return a[:, :2] + s * a[:, 2:4]
     if op == "fractal":
-        xy = np.zeros((len(a), 2))
+        xy = np.zeros((len(a), 2), dtype=a.dtype)
         xy[:, 0] = -1
         ids = np.arange(len(a))
-        x = np.zeros(len(a))
+        x = np.zeros(len(a), dtype=a.dtype)
         y = x.copy()
         for j in range(limit):
             x, y = x * x - y * y + a[ids, 0], 2 * x * y + a[ids, 1]

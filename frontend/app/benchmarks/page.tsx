@@ -78,7 +78,12 @@ export default function Benchmarks() {
           for (const [k, [d]] of Object.entries(ranges))
             p[k] = Number(data.get(k) ?? d);
           const baseline = String(data.get("baseline")),
-            settings = { op, ...p, baseline };
+            settings = {
+              op,
+              ...p,
+              baseline,
+              precision: String(data.get("precision") || "Float64"),
+            };
           const cost =
             op === "fractal"
               ? p.resolution ** 2 * p.limit
@@ -111,7 +116,9 @@ export default function Benchmarks() {
             rows.forEach(
               (r) =>
                 (r.speedup =
-                  r.median && base.median ? base.median / r.median : 0),
+                  r.engine !== "NumPy Float32" && r.median && base.median
+                    ? base.median / r.median
+                    : 0),
             );
             const final = { ...remote, rows, settings };
             publish(final);
@@ -148,6 +155,15 @@ export default function Benchmarks() {
               ))}
             </select>
           </label>
+          {engines.NumPy && (
+            <label>
+              Precision study
+              <select name="precision" className="block w-full">
+                <option>Float64</option>
+                <option>Float64 + Float32</option>
+              </select>
+            </label>
+          )}
           {Object.entries(ranges)
             .filter(([k]) =>
               op === "fractal"
@@ -231,7 +247,9 @@ export default function Benchmarks() {
           <p>
             Baseline {result.settings.baseline}. A dash indicates unavailable
             data. Server error compares each output element to Python. Browser
-            results include a checksum in JSON.
+            results include a checksum in JSON. The optional NumPy Float32 run
+            measures rounding differences and is excluded from speedup
+            comparisons.
           </p>
           <div className="row">
             <button

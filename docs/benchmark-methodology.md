@@ -6,6 +6,8 @@ The choices are direct acceleration, position drift at constant velocity for 0.0
 
 One warm-up precedes five measured batches by default. The server uses a monotonic nanosecond timer. The worker uses performance.now. Timings include dispatch, allocation, conversion and native bridge overhead. Server transfer, rendering, compilation and input initialization are outside the measured interval. JSON includes input bytes, initialization milliseconds and raw times. Memory refers to the input buffer only. Bridge overhead is not isolated. Rate is calls per second at median batch latency. Speedup divides baseline median by engine median. Latency percentiles use linear interpolation. Work is capped at eight million estimated inner iterations per engine.
 
+The optional precision study repeats the NumPy calculation on Float32 inputs and compares against the original Float64 reference. It omits a speedup for the lower precision run. Input conversion occurs before timing.
+
 ## Local reference run
 
 [Raw samples](../benchmarks/apple-m1-gravity.json) were measured on Apple M1, 8 GiB, macOS 26.5.2, Python 3.12.16, NumPy 2.6.0 and Mojo 1.3.0. Each batch contained one 64-body gravity call.

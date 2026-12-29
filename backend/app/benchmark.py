@@ -17,6 +17,7 @@ class Workload(Safe):
     warmup: int = Field(1, ge=0, le=5)
     repeats: int = Field(5, ge=2, le=30)
     steps: int = Field(1, ge=1, le=10)
+    precision: Literal["Float64", "Float64 + Float32"] = "Float64"
     baseline: Literal["Python", "NumPy", "Mojo"] = "Python"
 
     @model_validator(mode="after")
@@ -59,14 +60,20 @@ def benchmark(w: Workload):
     init = (time.perf_counter() - start) * 1000
     rows = []
     ref = None
-    for engine, available in engines().items():
+    available_engines = engines()
+    if w.precision != "Float64":
+        available_engines["NumPy Float32"] = True
+    for engine, available in available_engines.items():
         if not available:
             continue
+        single = engine == "NumPy Float32"
+        data = a.astype(np.float32) if single else a
+        label = "NumPy" if single else engine
         times = []
         for i in range(w.warmup + w.repeats):
             start = time.perf_counter_ns()
             for _ in range(w.steps):
-                result = calculate(engine, w.op, a, limit=w.limit)
+                result = calculate(label, w.op, data, limit=w.limit)
             if i >= w.warmup:
                 times.append((time.perf_counter_ns() - start) / 1e6)
         if ref is None:
@@ -75,6 +82,8 @@ def benchmark(w: Workload):
         rows.append(
             dict(
                 engine=engine,
+                precision=str(data.dtype),
+                bytes=data.nbytes,
                 median=float(median),
                 p95=float(p95),
                 p99=float(p99),
@@ -85,12 +94,12 @@ def benchmark(w: Workload):
         )
     baseline = next(r["median"] for r in rows if r["engine"] == w.baseline)
     for r in rows:
-        r["speedup"] = baseline / r["median"]
+        r["speedup"] = baseline / r["median"] if r["precision"] == "float64" else None
     return dict(
         settings=w.model_dump(),
         initMs=init,
         bytes=a.nbytes,
-        precision="Float64",
+        precision=w.precision,
         rows=rows,
     )
 
