@@ -2,7 +2,7 @@
 
 ## Sharing and recording
 
-At [8feb9a2](https://github.com/AmjadAzward/physicsX/commit/8feb9a2), local checks passed for 15 frontend model tests, 60 backend tests and seven Chromium workflows. The new workflows open a shared binary-star setup in a second tab, handle a malformed link, and decode a downloaded Gravity Lab WebM clip. TypeScript also passed with `--noEmit`. MP4 fallback was not exercised.
+At [8feb9a2](https://github.com/AmjadAzward/physicsX/commit/8feb9a2), local checks passed for 15 frontend model tests, 60 backend tests and seven Chromium workflows. The new workflows open a shared binary-star setup in a second tab, handle a malformed link, and decode a downloaded Gravity Lab WebM clip. TypeScript also passed with `--noEmit`. A subsequent run passed all eight Chromium workflows, including a new MP4 fallback case. The test disables WebM detection while keeping the native MP4 encoder. Both recording tests check the container header and decode a frame. This covers Chromium on macOS. Safari and iOS remain unverified.
 
 ## Original verification pass
 

@@ -11,7 +11,7 @@
 
 [![FastAPI 0.170](https://img.shields.io/badge/FastAPI-0.170-0F766E?style=for-the-badge&logo=fastapi&logoColor=white)](backend/app)
 [![Mojo 1.3.0](https://img.shields.io/badge/Mojo-1.3.0-C2410C?style=for-the-badge)](mojo-engine)
-[![82 tests passed in the verification report](https://img.shields.io/badge/Tests-82_Passing-15803D?style=for-the-badge&logo=pytest&logoColor=white)](docs/verification.md)
+[![83 tests passed in the verification report](https://img.shields.io/badge/Tests-83_Passing-15803D?style=for-the-badge&logo=pytest&logoColor=white)](docs/verification.md)
 [![MIT license](https://img.shields.io/badge/License-MIT-D97706?style=for-the-badge)](LICENSE)
 
 </div>
@@ -272,7 +272,7 @@ frontend/node_modules/.bin/tsx docs/assets/banner.ts
 
 ## Quality checks and tests
 
-The [verification report](docs/verification.md) covers 15 frontend model tests, 60 backend tests with Mojo enabled, and seven Chromium workflows. Tests include orbital conservation, contact impulses, wave interference, cloth constraints, fluid divergence, and numerical agreement across CPU engines.
+The [verification report](docs/verification.md) covers 15 frontend model tests, 60 backend tests with Mojo enabled, and eight Chromium workflows. Tests include orbital conservation, contact impulses, wave interference, cloth constraints, fluid divergence, and numerical agreement across CPU engines.
 
 | Command | Purpose |
 | --- | --- |

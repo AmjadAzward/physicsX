@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 test("gravity from landing page through round-trip export", async ({
   page,
@@ -142,28 +143,43 @@ test("share a browser setup without sharing a saved record", async ({
   await expect(recipient.getByText(/Invalid shared setup/)).toBeVisible();
 });
 
-test("download a playable canvas recording", async ({ page }) => {
-  await page.goto("/lab/gravity");
-  await page.getByTitle("Record simulation").click();
-  await page.waitForTimeout(1300);
-  const event = page.waitForEvent("download");
-  await page.getByTitle("Stop and download recording").click();
-  const clip = await event;
-  expect(clip.suggestedFilename()).toBe("gravity.webm");
-  const file = await clip.path();
-  const input = await page.evaluateHandle(() =>
-    document.createElement("input"),
+for (const format of ["webm", "mp4"]) {
+  test(
+    "download a playable canvas recording as " + format,
+    async ({ page }) => {
+      if (format === "mp4")
+        await page.addInitScript(() => {
+          const supports = MediaRecorder.isTypeSupported.bind(MediaRecorder);
+          MediaRecorder.isTypeSupported = (type) =>
+            !type.startsWith("video/webm") && supports(type);
+        });
+      await page.goto("/lab/gravity");
+      await expect(page.locator(".coords")).toContainText("Browser");
+      await page.getByTitle("Record simulation").click();
+      await page.waitForTimeout(1300);
+      const event = page.waitForEvent("download");
+      await page.getByTitle("Stop and download recording").click();
+      const clip = await event;
+      expect(clip.suggestedFilename()).toBe("gravity." + format);
+      const file = await clip.path();
+      const bytes = await readFile(file);
+      if (format === "mp4") expect(bytes.toString("ascii", 4, 8)).toBe("ftyp");
+      else expect(bytes.readUInt32BE(0)).toBe(0x1a45dfa3);
+      const input = await page.evaluateHandle(() =>
+        document.createElement("input"),
+      );
+      await input.evaluate((el) => (el.type = "file"));
+      await input.setInputFiles(file);
+      const width = await input.evaluate(
+        (el) =>
+          new Promise<number>((resolve, reject) => {
+            const video = document.createElement("video");
+            video.onloadeddata = () => resolve(video.videoWidth);
+            video.onerror = () => reject(Error("Invalid recording"));
+            video.src = URL.createObjectURL(el.files![0]);
+          }),
+      );
+      expect(width).toBeGreaterThan(0);
+    },
   );
-  await input.evaluate((el) => (el.type = "file"));
-  await input.setInputFiles(file);
-  const width = await input.evaluate(
-    (el) =>
-      new Promise<number>((resolve, reject) => {
-        const video = document.createElement("video");
-        video.onloadeddata = () => resolve(video.videoWidth);
-        video.onerror = () => reject(Error("Invalid recording"));
-        video.src = URL.createObjectURL(el.files![0]);
-      }),
-  );
-  expect(width).toBeGreaterThan(0);
-});
+}
