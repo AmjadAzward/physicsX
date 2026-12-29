@@ -44,6 +44,16 @@ How long does a vortex last when you make the fluid thicker? In **PhysicsX**, yo
 
 ---
 
+## Simulations in motion
+
+These short loops were captured from the running labs. Select a preview to open the simulation.
+
+| Gravity · Orbital trails | Fluid · Dye and vortices |
+| --- | --- |
+| [![Planets tracing orbits](docs/assets/gravity.gif)](https://physicsx.vercel.app/lab/gravity) | [![Dye curling through a tank](docs/assets/fluid.gif)](https://physicsx.vercel.app/lab/fluid) |
+| **Cloth · Hanging fabric** | **Chaos · Lorenz trajectory** |
+| [![Fabric moving below two pinned corners](docs/assets/cloth.gif)](https://physicsx.vercel.app/lab/cloth) | [![A point tracing a chaotic trajectory](docs/assets/chaos.gif)](https://physicsx.vercel.app/lab/chaos) |
+
 ## Lab gallery
 
 Select a lab name to open the live workspace. Each model guide explains the equations, units, numerical method, and limits.
