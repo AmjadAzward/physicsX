@@ -230,6 +230,21 @@ export default function Inspector({
       {preset.includes("Magnetic") && (
         <small>Simplified radial force, no electromagnetic field.</small>
       )}
+      {!fractal && !run.paired && (
+        <label>
+          Update frequency
+          <select
+            value={c.hz ?? 120}
+            onChange={(e) => apply({ ...c, hz: Number(e.target.value) }, true)}
+          >
+            {[60, 120, 240].map((hz) => (
+              <option key={hz} value={hz}>
+                {hz} Hz
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       {!fractal && lab !== "waves" && (
         <Numeric
           name="Substeps"

@@ -7,7 +7,8 @@ export default function Docs() {
       <p>
         Open a lab, select a preset, and change a parameter. New presets restart
         the calculation. In Compare, use the sliders button on each side to
-        configure two setups. Restart after edits to align their starting times.
+        configure two setups. Comparison uses a common 120 Hz timestep. Restart
+        after edits to align their starting times.
       </p>
       <h2>Playback and inspection</h2>
       <p>

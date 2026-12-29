@@ -1,4 +1,4 @@
-import { Config, World, Params, dt } from "../simulations/core";
+import { Config, World, Params } from "../simulations/core";
 import { advance, create, measure } from "../simulations/engine";
 import { Remote } from "./client";
 import { draw, Paths, sample } from "./render";
@@ -41,6 +41,7 @@ export class Runtime {
     error: (e: string) => void,
   ) {
     if (this.c.lab === "fractals") return;
+    const dt = 1 / (this.c.hz ?? 120);
     let dead = false,
       frame = 0,
       start = performance.now(),

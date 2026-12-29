@@ -107,7 +107,7 @@ class Session:
                     old = self.a.copy(), self.t
                     try:
                         for _ in range(msg.steps * self.c.substeps):
-                            self.step(1 / (120 * self.c.substeps))
+                            self.step(1 / ((self.c.hz or 120) * self.c.substeps))
                     except ValueError:
                         self.paused = True
                         self.a, self.t = old

@@ -53,7 +53,10 @@ export default function Workspace({
   saved?: Experiment;
   compact?: boolean;
 }) {
-  const [c, config] = useState(saved?.config ?? defaults(lab)),
+  const [c, config] = useState<Config>(() => {
+      const initial = saved?.config ?? defaults(lab);
+      return compact ? { ...initial, hz: 120 } : initial;
+    }),
     [v, setView] = useState<View>(saved?.view ?? baseView);
   const [version, refresh] = useState(0),
     reset = usePlayer((s) => s.reset),

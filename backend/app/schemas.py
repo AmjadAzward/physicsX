@@ -33,6 +33,7 @@ class Config(Safe):
     seed: int = Field(ge=0, le=2147483647)
     method: Literal["Euler", "Verlet", "RK4"]
     engine: Literal["Auto", "Browser", "NumPy", "Python", "Mojo"]
+    hz: Literal[60, 120, 240] | None = None
     substeps: int = Field(ge=1, le=8)
     initial: list[Body] | None = Field(default=None, max_length=256)
     links: list[tuple[int, int, float]] | None = Field(default=None, max_length=512)

@@ -37,7 +37,7 @@ export function create(c: Config) {
   return w;
 }
 export function advance(w: World, c: Config) {
-  const h = dt / c.substeps;
+  const h = (c.hz ? 1 / c.hz : dt) / c.substeps;
   for (let i = 0; i < c.substeps; i++) {
     switch (c.lab) {
       case "gravity":

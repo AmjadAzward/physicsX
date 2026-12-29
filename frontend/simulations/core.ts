@@ -36,6 +36,7 @@ export type Config = {
   seed: number;
   engine: Engine;
   substeps: number;
+  hz?: number;
   initial?: Body[];
   links?: number[][];
 };

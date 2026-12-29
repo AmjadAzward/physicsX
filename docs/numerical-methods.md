@@ -1,6 +1,6 @@
 # Numerical methods
 
-A tick lasts 1/120 simulated second. Substeps divide this interval from one to eight ways. Speed changes accumulated time. When the processor falls behind, fewer ticks complete. Browser body rendering interpolates the last pair of samples. The orbit preview uses an analytic circular solution for negligible test masses in a fixed central potential and projects it onto a tilted plane.
+A tick defaults to 1/120 simulated second. Standalone panels also offer 60 and 240 Hz. Compare always uses 120 Hz to align the timelines. Substeps divide this interval from one to eight ways. Speed changes accumulated time. When the processor falls behind, fewer ticks complete. Browser body rendering interpolates the last pair of samples. The orbit preview uses an analytic circular solution for negligible test masses in a fixed central potential and projects it onto a tilted plane.
 
 Gravity uses softened inverse-square pair interactions. Potential energy uses the same softened distance. Kinetic energy is half the sum of mass times squared speed. The fractional drift divides the energy change by max(|initial energy|, 10⁻¹²). Momentum components sum mass times velocity. Angular momentum is the planar z component. Distance uses the first pair. Speed is the mean speed. Geometry and masses in the astronomical presets are illustrative. Contact merging dissipates kinetic energy.
 

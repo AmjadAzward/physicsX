@@ -18,6 +18,7 @@ export const schema = z
     seed: z.int().min(0).max(2147483647),
     method: z.enum(["Euler", "Verlet", "RK4"]),
     engine: z.enum(["Browser", "Auto", "Python", "NumPy", "Mojo"]),
+    hz: z.union([z.literal(60), z.literal(120), z.literal(240)]).optional(),
     substeps: z.int().min(1).max(8),
     p: z.record(z.string(), finite),
     initial: z.array(body).max(256).optional(),
