@@ -1,0 +1,469 @@
+{
+  "gravity": {
+    "title": "Gravity Lab",
+    "intro": "Explore orbits, close encounters and stellar systems.",
+    "presets": {
+      "Solar system": {},
+      "Earth and Moon": {},
+      "Binary stars": {},
+      "Three-body problem": {},
+      "Orbital resonance": {},
+      "Star cluster": {
+        "count": 80
+      },
+      "Spiral galaxy": {
+        "count": 180
+      }
+    },
+    "controls": {
+      "gravity": [
+        1,
+        0,
+        4,
+        0.01
+      ],
+      "softening": [
+        0.04,
+        0.001,
+        0.5,
+        0.001
+      ],
+      "count": [
+        40,
+        2,
+        256,
+        1
+      ],
+      "collisions": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  "particles": {
+    "title": "Particle Lab",
+    "intro": "Watch collisions and force fields shape a swarm.",
+    "presets": {
+      "Bouncing particles": {},
+      "Particle fountain": {
+        "emit": 1,
+        "gravity": 2
+      },
+      "Gravity chamber": {
+        "gravity": 3
+      },
+      "Repulsion field": {
+        "field": -3,
+        "gravity": 0
+      },
+      "Collision chamber": {
+        "gravity": 0,
+        "restitution": 1
+      },
+      "Magnetic-style attraction": {
+        "field": 3,
+        "gravity": 0
+      },
+      "Random motion": {
+        "gravity": 0,
+        "drag": 0
+      }
+    },
+    "controls": {
+      "count": [
+        220,
+        1,
+        1200,
+        1
+      ],
+      "gravity": [
+        1.2,
+        -4,
+        4,
+        0.01
+      ],
+      "wind": [
+        0,
+        -4,
+        4,
+        0.01
+      ],
+      "drag": [
+        0.02,
+        0,
+        2,
+        0.01
+      ],
+      "field": [
+        0,
+        -5,
+        5,
+        0.01
+      ],
+      "radius": [
+        0.047,
+        0.01,
+        0.12,
+        0.001
+      ],
+      "mass": [
+        1,
+        0.1,
+        10,
+        0.1
+      ],
+      "restitution": [
+        0.93,
+        0,
+        1,
+        0.01
+      ],
+      "emit": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  "fractals": {
+    "title": "Fractal Lab",
+    "intro": "Zoom into recursive patterns on the complex plane.",
+    "presets": {
+      "Mandelbrot": {},
+      "Julia": {},
+      "Burning Ship": {},
+      "Newton": {},
+      "Sierpiński triangle": {}
+    },
+    "controls": {
+      "iterations": [
+        120,
+        8,
+        1200,
+        1
+      ],
+      "resolution": [
+        960,
+        240,
+        2880,
+        120
+      ],
+      "real": [
+        -0.8,
+        -2,
+        2,
+        0.001
+      ],
+      "imaginary": [
+        0.156,
+        -2,
+        2,
+        0.001
+      ],
+      "palette": [
+        0,
+        0,
+        3,
+        1
+      ],
+      "smooth": [
+        1,
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  "fluid": {
+    "title": "Fluid Lab",
+    "intro": "Stir dye through currents and around obstacles.",
+    "presets": {
+      "Water container": {},
+      "Dam break": {},
+      "Fluid fountain": {
+        "inject": 1
+      },
+      "Obstacle flow": {
+        "obstacle": 1,
+        "inject": 1
+      },
+      "Vortex": {
+        "gravity": 0
+      },
+      "Dye diffusion": {
+        "viscosity": 0.003,
+        "gravity": 0
+      }
+    },
+    "controls": {
+      "resolution": [
+        64,
+        32,
+        128,
+        8
+      ],
+      "viscosity": [
+        0.0003,
+        0,
+        0.01,
+        0.0001
+      ],
+      "density": [
+        1,
+        0.1,
+        5,
+        0.1
+      ],
+      "gravity": [
+        0.5,
+        -2,
+        2,
+        0.01
+      ],
+      "obstacle": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "inject": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "display": [
+        0,
+        0,
+        2,
+        1
+      ]
+    }
+  },
+  "cloth": {
+    "title": "Cloth Lab",
+    "intro": "Pull a fabric mesh against gravity and wind.",
+    "presets": {
+      "Hanging fabric": {},
+      "Flag in the wind": {
+        "wind": 4
+      },
+      "Falling cloth": {},
+      "Cloth over a sphere": {
+        "sphere": 1
+      },
+      "Elastic sheet": {
+        "stiffness": 0.3
+      }
+    },
+    "controls": {
+      "resolution": [
+        20,
+        8,
+        36,
+        1
+      ],
+      "gravity": [
+        3,
+        -4,
+        8,
+        0.1
+      ],
+      "wind": [
+        1,
+        -6,
+        6,
+        0.1
+      ],
+      "stiffness": [
+        0.8,
+        0.05,
+        1,
+        0.01
+      ],
+      "damping": [
+        0.015,
+        0,
+        0.1,
+        0.001
+      ],
+      "iterations": [
+        5,
+        1,
+        12,
+        1
+      ],
+      "sphere": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "wireframe": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  "waves": {
+    "title": "Wave Lab",
+    "intro": "Trace interference, diffraction and standing waves.",
+    "presets": {
+      "Single source": {},
+      "Double slit": {},
+      "Standing wave": {},
+      "Circular ripple": {},
+      "Constructive interference": {},
+      "Destructive interference": {},
+      "Longitudinal": {}
+    },
+    "controls": {
+      "frequency": [
+        1,
+        0.1,
+        4,
+        0.01
+      ],
+      "amplitude": [
+        1,
+        0.1,
+        2,
+        0.01
+      ],
+      "speed": [
+        1.5,
+        0.5,
+        5,
+        0.01
+      ],
+      "intensity": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  "chaos": {
+    "title": "Chaos Lab",
+    "intro": "Discover sensitivity to initial conditions.",
+    "presets": {
+      "Lorenz attractor": {},
+      "Rössler attractor": {},
+      "Simple pendulum": {},
+      "Double pendulum": {},
+      "Logistic map": {}
+    },
+    "controls": {
+      "initial": [
+        1,
+        0.01,
+        3,
+        0.0001
+      ],
+      "sigma": [
+        10,
+        1,
+        25,
+        0.1
+      ],
+      "rho": [
+        28,
+        1,
+        60,
+        0.1
+      ],
+      "beta": [
+        2.67,
+        0.5,
+        6,
+        0.01
+      ],
+      "rate": [
+        3.8,
+        1,
+        4,
+        0.001
+      ],
+      "gravity": [
+        9.81,
+        0.1,
+        20,
+        0.01
+      ],
+      "length": [
+        1,
+        0.2,
+        1.6,
+        0.01
+      ],
+      "section": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  "sandbox": {
+    "title": "Physics Sandbox",
+    "intro": "Combine bodies, springs and custom forces.",
+    "presets": {
+      "Spring pair": {},
+      "Free fall": {},
+      "Attractor": {
+        "field": 2
+      },
+      "Empty": {}
+    },
+    "controls": {
+      "gravity": [
+        1,
+        0,
+        5,
+        0.01
+      ],
+      "forceX": [
+        0,
+        -5,
+        5,
+        0.01
+      ],
+      "forceY": [
+        0,
+        -5,
+        5,
+        0.01
+      ],
+      "field": [
+        0,
+        -5,
+        5,
+        0.01
+      ],
+      "spring": [
+        4,
+        0,
+        30,
+        0.1
+      ],
+      "restitution": [
+        0.9,
+        0,
+        1,
+        0.01
+      ],
+      "boundaries": [
+        1,
+        0,
+        1,
+        1
+      ]
+    }
+  }
+}
