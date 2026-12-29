@@ -1,0 +1,15 @@
+.git
+**/.env*
+**/.DS_Store
+**/node_modules
+**/.next
+**/.vercel
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/*.sqlite*
+**/test-results
+.venv
+.mojo
+mojo-engine/build
+docs
