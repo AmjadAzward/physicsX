@@ -138,6 +138,7 @@ Tap the sliders button to open the inspector. These screenshots use a 390 × 844
 | Right-click | Open the 2D canvas menu |
 | Camera | Download the current canvas as PNG |
 | Save / Export | Save a setup, download its JSON, or export available measurements and trajectories as CSV |
+| Export → Copy setup link | Share initial conditions and view settings. Links open in the browser engine at time zero. For large setups use Config JSON. |
 
 ---
 

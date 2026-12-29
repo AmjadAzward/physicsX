@@ -28,6 +28,7 @@ import {
   Experiment,
   download,
   schema,
+  viewSchema,
 } from "../lib/files";
 import { play, usePlayer } from "../lib/playback";
 import { save, uid, localView, server } from "../lib/client";
@@ -76,6 +77,21 @@ export default function Workspace({
     setView(value);
   }
   useEffect(() => {
+    if (!saved && !compact && location.hash.startsWith("#setup=")) {
+      try {
+        if (location.hash.length > 32000) throw Error();
+        const data = JSON.parse(decodeURIComponent(location.hash.slice(7)));
+        const next = schema.parse(data.config);
+        if (next.lab !== lab) throw Error();
+        view(viewSchema.parse(data.view));
+        config({ ...next, engine: "Browser" });
+        refresh((n) => n + 1);
+        notice("Shared setup opened in Browser");
+        return;
+      } catch {
+        notice("Invalid shared setup. Loaded the default preset.");
+      }
+    }
     if (!saved)
       view({
         ...localView(),
@@ -141,6 +157,26 @@ export default function Workspace({
       modified: now,
     };
   }
+  const [share, setShare] = useState("");
+  async function copySetup() {
+    const url =
+      location.origin +
+      "/lab/" +
+      lab +
+      "#setup=" +
+      encodeURIComponent(JSON.stringify({ config: c, view: v }));
+    if (url.length > 32000) {
+      setShare("Setup too large for a link. Export Config JSON instead.");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      modal("");
+      notice("Setup link copied");
+    } catch {
+      setShare(url);
+    }
+  }
   const exportFile = (type: string) => {
     const paths =
       type !== "Trajectory"
@@ -189,7 +225,13 @@ export default function Workspace({
             <Save />
             <span>Save</span>
           </button>
-          <button title="Export" onClick={() => modal("Export")}>
+          <button
+            title="Export"
+            onClick={() => {
+              setShare("");
+              modal("Export");
+            }}
+          >
             <Download />
             <span>Export</span>
           </button>
@@ -292,21 +334,35 @@ export default function Workspace({
               </button>
             </div>
             {dialog === "Export" ? (
-              [
-                "Config",
-                ...(!fractal
-                  ? [
-                      "Measurements",
-                      ...(["waves", "fluid", "cloth"].includes(lab)
-                        ? []
-                        : ["Trajectory"]),
-                    ]
-                  : []),
-              ].map((k) => (
-                <button key={k} onClick={() => exportFile(k)}>
-                  {k} {k === "Config" ? "JSON" : "CSV"}
-                </button>
-              ))
+              <>
+                <button onClick={copySetup}>Copy setup link</button>
+                {share &&
+                  (share.startsWith("http") ? (
+                    <input
+                      readOnly
+                      aria-label="Setup link"
+                      value={share}
+                      onFocus={(e) => e.target.select()}
+                    />
+                  ) : (
+                    <p>{share}</p>
+                  ))}
+                {[
+                  "Config",
+                  ...(!fractal
+                    ? [
+                        "Measurements",
+                        ...(["waves", "fluid", "cloth"].includes(lab)
+                          ? []
+                          : ["Trajectory"]),
+                      ]
+                    : []),
+                ].map((k) => (
+                  <button key={k} onClick={() => exportFile(k)}>
+                    {k} {k === "Config" ? "JSON" : "CSV"}
+                  </button>
+                ))}
+              </>
             ) : (
               <form
                 className="stack"

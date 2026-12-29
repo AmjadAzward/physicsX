@@ -121,3 +121,23 @@ test("comparison transport advances both timelines together", async ({
   expect(parseFloat(a)).toBeGreaterThan(0.1);
   expect(a).toBe(b);
 });
+
+test("share a browser setup without sharing a saved record", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/lab/gravity");
+  await page.getByLabel("Preset", { exact: true }).selectOption("Binary stars");
+  await page.getByTitle("Export", { exact: true }).click();
+  await page.getByText("Copy setup link").click();
+  await expect(page.getByText("Setup link copied")).toBeVisible();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  const recipient = await context.newPage();
+  await recipient.goto(link);
+  await expect(recipient.getByLabel("Preset", { exact: true })).toHaveValue(
+    "Binary stars",
+  );
+  await recipient.goto("/lab/fluid#setup=%");
+  await expect(recipient.getByText(/Invalid shared setup/)).toBeVisible();
+});
