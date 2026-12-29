@@ -123,6 +123,7 @@ export default function Workspace({
       }
     }
   }
+  run.selection = index;
   function select(i: number) {
     run.selection = i;
     pick(i);

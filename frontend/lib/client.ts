@@ -84,6 +84,7 @@ export async function remove(id: string) {
 
 export class Remote {
   socket?: WebSocket;
+  engine = "Connecting…";
   pending = true;
   closed = false;
   id = "";
@@ -115,9 +116,11 @@ export class Remote {
           ...(key ? [key] : []),
         ]));
         ws.onopen = () => {
+          this.engine = data.engine;
           this.pending = false;
         };
         ws.onclose = () => {
+          this.engine = "Disconnected";
           if (!this.closed) fail("Server disconnected. Reset to reconnect.");
         };
         ws.onmessage = (e) => {
@@ -127,6 +130,7 @@ export class Remote {
             fail(state.message);
             return;
           }
+          this.engine = state.engine;
           w.t = state.time;
           w.b = state.bodies.map(([x, y, u, v, m, r]: number[]) =>
             body(x, y, u, v, m, r),
@@ -139,6 +143,7 @@ export class Remote {
         };
       })
       .catch((e) => {
+        this.engine = "Unavailable";
         if (!this.closed) fail(e.message);
       });
   }

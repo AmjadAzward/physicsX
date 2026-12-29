@@ -6,6 +6,7 @@ export function Transport() {
   const { playing, speed } = usePlayer();
   useEffect(() => {
     const keys = (e: KeyboardEvent) => {
+      if (document.querySelector('[role="dialog"]')) return;
       if ((e.target as HTMLElement).closest("input,textarea,select,button"))
         return;
       if (e.code === "Space") {

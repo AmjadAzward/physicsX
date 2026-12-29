@@ -28,6 +28,7 @@ export default function Surface({
   fail: (s: string) => void;
   onEdit: () => void;
 }) {
+  const [menu, context] = useState<{ x: number; y: number } | null>(null);
   const moved = useRef(false);
   const cv = useRef<HTMLCanvasElement>(null),
     area = useRef<HTMLDivElement>(null),
@@ -66,7 +67,43 @@ export default function Surface({
   }
   return (
     <div className="surface">
-      <div className="viewport" ref={area}>
+      <div
+        className="viewport"
+        ref={area}
+        onPointerDown={() => context(null)}
+        onContextMenu={(e) => {
+          e.preventDefault();
+          if (three) return;
+          const box = e.currentTarget.getBoundingClientRect();
+          context({
+            x: Math.max(0, Math.min(box.width - 150, e.clientX - box.left)),
+            y: Math.max(0, Math.min(box.height - 150, e.clientY - box.top)),
+          });
+        }}
+      >
+        {menu && (
+          <div
+            className="absolute z-10 grid bg-slate-900 p-2 rounded-lg gap-1"
+            style={{ left: menu.x, top: menu.y }}
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={() => context(null)}
+          >
+            <button onClick={() => zoom(1.5)}>Zoom in</button>
+            <button
+              onClick={() =>
+                change({ ...v, zoom: 1, x: fractal ? -0.5 : 0, y: 0 })
+              }
+            >
+              Reset camera
+            </button>
+            {!fractal && (
+              <button onClick={() => change({ ...v, grid: !v.grid })}>
+                {v.grid ? "Hide" : "Show"} grid
+              </button>
+            )}
+          </div>
+        )}
+
         {fractal ? (
           <Fractal config={c} view={v} change={change} />
         ) : three ? (
@@ -77,6 +114,7 @@ export default function Surface({
             aria-label={c.lab + " simulation"}
             onWheel={(e) => zoom(e.deltaY > 0 ? 0.9 : 1.1)}
             onPointerDown={(e) => {
+              if (e.button !== 0) return;
               moved.current = false;
               e.currentTarget.setPointerCapture(e.pointerId);
               const { x, y, k } = position(e);
@@ -175,7 +213,8 @@ export default function Surface({
         </div>
         {!fractal && (
           <div className="coords">
-            {run.server ? c.engine : "Browser"} · {t.fps} FPS · {t.ups} UPS ·{" "}
+            {run.server ? (run.remote?.engine ?? "Connecting…") : "Browser"} ·{" "}
+            {t.fps} FPS · {t.ups} UPS ·{" "}
             {w.b.length ? w.b.length + " bodies · " : ""}
             {t.compute.toFixed(2)} ms compute{" "}
             {run.server

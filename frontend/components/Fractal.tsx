@@ -23,7 +23,12 @@ export default function Fractal({
   useEffect(() => {
     const cv = ref.current!,
       ctx = cv.getContext("2d")!,
-      width = (cv.width = c.p.resolution),
+      width = (cv.width = Math.max(
+        1,
+        Math.round(
+          c.p.resolution * Math.min(1, cv.clientWidth / cv.clientHeight),
+        ),
+      )),
       height = (cv.height = Math.min(
         2880,
         Math.max(1, Math.round((width * cv.clientHeight) / cv.clientWidth)),
@@ -82,7 +87,7 @@ export default function Fractal({
         }}
       />
       <output className="coords">
-        {msg} {coord}
+        Browser · {msg} {coord}
       </output>
     </>
   );
